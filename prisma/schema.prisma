@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+// Bảng lưu trữ Tài khoản người dùng
+model User {
+  id       Int      @id @default(autoincrement()) // Khóa chính (Primary Key), tự động tăng ID
+  username String   @unique                       // Tên đăng nhập không được trùng nhau
+  password String                                 // Mật khẩu
+  
+  todos    Todo[]                                 // Liên kết: 1 User có thể có nhiều (một mảng) Todo
+}
+
+// Bảng lưu trữ các Dòng công việc (Todo)
+model Todo {
+  id          Int      @id @default(autoincrement()) 
+  description String                                 // Chứa đoạn text vd: "Milk", "Sugar"
+  userId      Int                                    // Chứa ID của người đã tạo ra công việc này
+  
+  // Khóa ngoại (Foreign Key) để nối 2 bảng lại với nhau:
+  user        User     @relation(fields: [userId], references: [id]) 
+}
